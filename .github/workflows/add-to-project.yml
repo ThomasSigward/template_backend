@@ -1,0 +1,16 @@
+name: Ajouter les sous-tickets au project Workspace
+
+on:
+  issues:
+    types: [opened, labeled]
+
+jobs:
+  add-to-project:
+    name: Ajouter l'issue au project Workspace (label tache)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/add-to-project@v2.0.1
+        with:
+          project-url: https://github.com/users/ThomasSigward/projects/4
+          github-token: ${{ secrets.ADD_TO_PROJECT_PAT }}
+          labeled: tache
